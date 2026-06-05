@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chexiya Tili — O'rganish Ilovasi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--bg2:#EDE9E1;--bg3:#E4DFD5;--card:#FDFBF8;--border:#D6D0C5;--text:#1A1714;--text2:#6B6560;--text3:#9C9590;--accent:#C4411A;--accent2:#E8956A;--blue:#2B5FA0;--blue-bg:#EBF1FA;--teal:#1A7A5E;--teal-bg:#E6F5F0;--amber:#9A6010;--amber-bg:#FBF1DC;--coral:#B8370E;--coral-bg:#FAECE7;--purple:#5B3EA6;--purple-bg:#EEE9FA;--green:#286A2C;--green-bg:#E6F4E7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.header{background:var(--text);color:#fff;padding:24px 20px 20px;position:relative;overflow:hidden}
+.header::before{content:'CZ';position:absolute;right:-10px;top:-14px;font-family:'DM Serif Display',serif;font-size:100px;color:rgba(255,255,255,0.06);user-select:none}
+.header-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.flag-wrap{width:30px;height:20px;position:relative;border-radius:3px;overflow:hidden;border:1px solid rgba(255,255,255,0.2);flex-shrink:0}
+.flag-white{position:absolute;top:0;left:0;right:0;height:10px;background:#fff}
+.flag-red{position:absolute;bottom:0;left:0;right:0;height:10px;background:#D7141A}
+.flag-blue{position:absolute;left:0;top:0;width:0;height:0;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #11457E;z-index:2}
+.header-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:.1em;text-transform:uppercase}
+.header h1{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;font-weight:400;line-height:1.2;margin-bottom:4px}
+.header p{font-size:13px;color:rgba(255,255,255,.55)}
+.header-stats{display:flex;gap:16px;margin-top:12px}
+.hstat{text-align:center}
+.hstat-n{font-family:'DM Serif Display',serif;font-size:22px;color:#fff}
+.hstat-l{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.05em}
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 8px;gap:0}
+.tab-btn{flex:1;padding:12px 4px 10px;background:transparent;border:none;border-bottom:2.5px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--text2);letter-spacing:.03em;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab-btn svg{width:15px;height:15px}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-btn:hover:not(.active){color:var(--text)}
+.section{display:none;padding:14px}
+.section.active{display:block}
+.tip{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+/* Search */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text3)}
+.search-wrap input{width:100%;padding:9px 10px 9px 32px;background:var(--card);border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none}
+.search-wrap input:focus{border-color:var(--accent2)}
+/* Filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{padding:5px 12px;border:1px solid var(--border);border-radius:20px;font-size:11px;font-weight:500;background:var(--card);color:var(--text2);cursor:pointer;transition:all .15s}
+.chip.active{background:var(--text);color:#fff;border-color:var(--text)}
+/* Alpha grid */
+.alpha-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.alpha-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;transition:border-color .15s;cursor:pointer}
+.alpha-card:hover{border-color:var(--accent2)}
+.alpha-card.special{border-left:3px solid var(--accent)}
+.alpha-letter{font-family:'DM Serif Display',serif;font-size:24px;color:var(--accent);min-width:36px;line-height:1}
+.alpha-name{font-size:12px;font-weight:600;color:var(--text)}
+.alpha-sound{font-size:11px;color:var(--text3);margin-top:1px}
+/* Words */
+.cat-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin:14px 0 7px;display:flex;align-items:center;justify-content:space-between}
+.cat-count{font-size:10px;background:var(--bg3);padding:2px 7px;border-radius:10px;color:var(--text2);font-weight:400;letter-spacing:0}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;transition:all .15s}
+.word-card:hover{border-color:var(--accent2);transform:translateX(2px)}
+.word-card.hidden{display:none}
+.badge{font-size:10px;font-weight:600;padding:3px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.b-teal{background:var(--teal-bg);color:var(--teal)}
+.b-blue{background:var(--blue-bg);color:var(--blue)}
+.b-amber{background:var(--amber-bg);color:var(--amber)}
+.b-coral{background:var(--coral-bg);color:var(--coral)}
+.b-purple{background:var(--purple-bg);color:var(--purple)}
+.b-green{background:var(--green-bg);color:var(--green)}
+.word-info{flex:1;min-width:0}
+.word-uz{font-size:11px;color:var(--text2)}
+.word-cz{font-size:14px;font-weight:500;color:var(--text);line-height:1.3}
+.word-pron{font-size:11px;color:var(--text3);font-style:italic;margin-top:1px}
+.speak-btn{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;border-radius:6px;flex-shrink:0;transition:color .15s}
+.speak-btn:hover{color:var(--accent)}
+/* Test */
+.score-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.score-label{font-size:12px;color:var(--text2)}
+.score-val{font-size:16px;font-weight:600;color:var(--text)}
+.progress-bar{height:3px;background:var(--bg3);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+.test-mode-row{display:flex;gap:6px;margin-bottom:14px}
+.mode-btn{flex:1;padding:8px 4px;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:11px;font-family:'DM Sans',sans-serif;color:var(--text2);cursor:pointer;font-weight:500;transition:all .15s}
+.mode-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+.test-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 14px}
+.test-q{font-family:'DM Serif Display',serif;font-size:18px;text-align:center;color:var(--text);margin-bottom:18px;line-height:1.4;min-height:52px;white-space:pre-line}
+.opts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:12px}
+.opt{padding:12px 8px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);text-align:center;transition:all .15s;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--accent2);background:var(--amber-bg)}
+.opt.correct{background:var(--teal-bg)!important;border-color:var(--teal)!important;color:var(--teal)!important;font-weight:600}
+.opt.wrong{background:var(--coral-bg)!important;border-color:var(--coral)!important;color:var(--coral)!important}
+.opt:disabled{cursor:default}
+.next-btn{width:100%;padding:12px;background:var(--text);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;display:none;transition:opacity .15s}
+.next-btn:hover{opacity:.85}
+.result-wrap{text-align:center;padding:20px 10px;display:none}
+.result-circle{width:88px;height:88px;border-radius:50%;background:var(--bg2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent)}
+.result-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:6px}
+.result-sub{font-size:13px;color:var(--text2);margin-bottom:18px}
+.restart-btn{padding:11px 28px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer}
+.no-results{text-align:center;padding:30px 20px;color:var(--text3);font-size:14px}
+.footer{text-align:center;padding:18px;font-size:11px;color:var(--text3);border-top:1px solid var(--border)}
+@media(max-width:360px){.alpha-grid{grid-template-columns:1fr}.opts-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <div class="flag-wrap"><div class="flag-white"></div><div class="flag-red"></div><div class="flag-blue"></div></div>
+    <span class="header-label">Čeština · Chexiya Tili</span>
+  </div>
+  <h1>O'rganish Ilovasi</h1>
+  <p>Alifbo · So'zlar · Test — sayohat va ish uchun</p>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-n">42</div><div class="hstat-l">HARF</div></div>
+    <div class="hstat"><div class="hstat-n">531</div><div class="hstat-l">SO'Z</div></div>
+    <div class="hstat"><div class="hstat-n">17</div><div class="hstat-l">MAVZU</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('alpha',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7L8 3L12 7"/><path d="M8 3v14"/><path d="M14 7h6"/><path d="M14 12h5"/><path d="M14 17h4"/></svg>Alifbo
+  </button>
+  <button class="tab-btn" onclick="showTab('words',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>So'zlar
+  </button>
+  <button class="tab-btn" onclick="showTab('test',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Test
+  </button>
+</div>
+
+<!-- ALIFBO -->
+<div id="alpha" class="section active">
+  <div class="tip">Chexiya alifbosi <strong>42 harfdan</strong> iborat. Qizil chegara — maxsus chexiya harflari. Harfga bosing — brauzer o'qiydi.</div>
+  <div class="alpha-grid" id="alphaGrid"></div>
+</div>
+
+<!-- SO'ZLAR -->
+<div id="words" class="section">
+  <div class="tip">500+ so'z, 15 mavzu. Qidiring yoki mavzu bo'yicha filtrlang. 🔊 tugmasi talaffuz qiladi.</div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchBox" placeholder="So'z qidirish..." oninput="filterWords()">
+  </div>
+  <div class="chips" id="chipsWrap"></div>
+  <div id="wordsContent"></div>
+  <div class="no-results" id="noResults" style="display:none">Hech narsa topilmadi 🔍</div>
+</div>
+
+<!-- TEST -->
+<div id="test" class="section">
+  <div class="test-mode-row">
+    <button class="mode-btn active" id="modeUZ" onclick="setMode('uz2cz',this)">O'zbekcha → Chexcha</button>
+    <button class="mode-btn" id="modeCZ" onclick="setMode('cz2uz',this)">Chexcha → O'zbekcha</button>
+    <button class="mode-btn" id="modeMIX" onclick="setMode('mix',this)">Aralash</button>
+  </div>
+  <div class="score-row">
+    <span class="score-label">To'g'ri javoblar</span>
+    <span class="score-val" id="scoreDisp">0 / 0</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  <div class="test-card" id="testCard">
+    <div class="test-q" id="testQ">Yuklanmoqda...</div>
+    <div class="opts-grid" id="optsGrid"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQ()">Keyingisi →</button>
+  </div>
+  <div class="result-wrap" id="resultWrap">
+    <div class="result-circle" id="resultCircle"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-sub" id="resultSub"></div>
+    <button class="restart-btn" onclick="startTest()">Qaytadan boshlash</button>
+  </div>
+</div>
+
+<div class="footer">Chexiya tili — O'zbek o'quvchilar uchun · 2025</div>
+
+<script>
+// ==================== 42 TA HARF ====================
+const alphabet=[
+  {l:"A a",n:"A",s:"'a' tovushi",sp:false},
+  {l:"Á á",n:"Á – Dlhé A",s:"Uzun 'aaa'",sp:true},
+  {l:"B b",n:"Be",s:"'b' tovushi",sp:false},
+  {l:"C c",n:"Tse",s:"'ts' dek",sp:false},
+  {l:"Č č",n:"Che",s:"'ch' dek (cho'p)",sp:true},
+  {l:"D d",n:"De",s:"'d' tovushi",sp:false},
+  {l:"Ď ď",n:"Dye",s:"yumshoq 'd+ye'",sp:true},
+  {l:"E e",n:"E",s:"'e' tovushi",sp:false},
+  {l:"É é",n:"É – Dlhé E",s:"Uzun 'eee'",sp:true},
+  {l:"Ě ě",n:"Ye",s:"'ye' dek",sp:true},
+  {l:"F f",n:"Ef",s:"'f' tovushi",sp:false},
+  {l:"G g",n:"Ge",s:"'g' tovushi",sp:false},
+  {l:"H h",n:"Ha",s:"xirillagan 'h'",sp:false},
+  {l:"Ch ch",n:"Che-Ha",s:"'x' dek (xalq)",sp:true},
+  {l:"I i",n:"I",s:"'i' tovushi",sp:false},
+  {l:"Í í",n:"Í – Dlhé I",s:"Uzun 'iii'",sp:true},
+  {l:"J j",n:"Ye",s:"'y' dek (yoq)",sp:false},
+  {l:"K k",n:"Ka",s:"'k' tovushi",sp:false},
+  {l:"L l",n:"El",s:"'l' tovushi",sp:false},
+  {l:"M m",n:"Em",s:"'m' tovushi",sp:false},
+  {l:"N n",n:"En",s:"'n' tovushi",sp:false},
+  {l:"Ň ň",n:"En-yod",s:"yumshoq 'ny'",sp:true},
+  {l:"O o",n:"O",s:"'o' tovushi",sp:false},
+  {l:"Ó ó",n:"Ó – Dlhé O",s:"Uzun 'ooo'",sp:true},
+  {l:"P p",n:"Pe",s:"'p' tovushi",sp:false},
+  {l:"Q q",n:"Que",s:"faqat xorijiy so'zlarda",sp:false},
+  {l:"R r",n:"Er",s:"titroq 'r' (aril)",sp:false},
+  {l:"Ř ř",n:"Er-Zhe",s:"r+zh – o'ziga xos!",sp:true},
+  {l:"S s",n:"Es",s:"'s' tovushi",sp:false},
+  {l:"Š š",n:"Esh",s:"'sh' dek (sharbat)",sp:true},
+  {l:"T t",n:"Te",s:"'t' tovushi",sp:false},
+  {l:"Ť ť",n:"Te-yod",s:"yumshoq 'ty'",sp:true},
+  {l:"U u",n:"U",s:"'u' tovushi",sp:false},
+  {l:"Ú ú",n:"Ú – Dlhé U",s:"Uzun 'uuu'",sp:true},
+  {l:"Ů ů",n:"U-kroužek",s:"Uzun 'uuu' (doira)",sp:true},
+  {l:"V v",n:"Ve",s:"'v' tovushi",sp:false},
+  {l:"W w",n:"Dvojité Ve",s:"faqat xorijiy so'zlarda",sp:false},
+  {l:"X x",n:"Iks",s:"faqat xorijiy so'zlarda",sp:false},
+  {l:"Y y",n:"Ypsilon",s:"'i' dek",sp:false},
+  {l:"Ý ý",n:"Dlhé Y",s:"Uzun 'iii'",sp:true},
+  {l:"Z z",n:"Zet",s:"'z' tovushi",sp:false},
+  {l:"Ž ž",n:"Zhe",s:"'zh' dek (jurnal)",sp:true},
+];
+
+// ==================== 500+ SO'Z, 15 MAVZU ====================
+const categories=[
+  {title:"Salomlashish",cls:"b-teal",words:[
+    {uz:"Salom (do'stona)",cz:"Ahoj",p:"axoy"},
+    {uz:"Salom (rasmiy)",cz:"Dobrý den",p:"dobri den"},
+    {uz:"Xayrli tong",cz:"Dobré ráno",p:"dobrye rano"},
+    {uz:"Xayrli kech",cz:"Dobrý večer",p:"dobri vecher"},
+    {uz:"Xayrli tun",cz:"Dobrou noc",p:"dobrou nots"},
+    {uz:"Xayr (do'stona)",cz:"Ahoj / Čau",p:"axoy / chau"},
+    {uz:"Xayr (rasmiy)",cz:"Na shledanou",p:"na sxledanou"},
+    {uz:"Ko'rishguncha",cz:"Nashle",p:"nashle"},
+    {uz:"Rahmat",cz:"Děkuji",p:"dyekuyi"},
+    {uz:"Katta rahmat",cz:"Moc děkuji",p:"mots dyekuyi"},
+    {uz:"Iltimos",cz:"Prosím",p:"prosim"},
+    {uz:"Kechirasiz",cz:"Promiňte",p:"prominyte"},
+    {uz:"Uzr",cz:"Pardon",p:"pardon"},
+    {uz:"Ha",cz:"Ano",p:"ano"},
+    {uz:"Yo'q",cz:"Ne",p:"ne"},
+    {uz:"Balki",cz:"Možná",p:"mojnaa"},
+    {uz:"Yaxshi",cz:"Dobře",p:"dobrje"},
+    {uz:"Juda yaxshi",cz:"Výborně",p:"vibornye"},
+    {uz:"Tabriklayman",cz:"Gratuluju",p:"gratuluyu"},
+    {uz:"Xush kelibsiz",cz:"Vítejte",p:"viteyte"},
+    {uz:"Tanishganimdan xursandman",cz:"Těší mě",p:"tyeshi mnye"},
+    {uz:"Ismingiz nima?",cz:"Jak se jmenujete?",p:"yak se ymenuyete"},
+    {uz:"Mening ismim...",cz:"Jmenuji se...",p:"ymenui se..."},
+    {uz:"Qandaysiz?",cz:"Jak se máte?",p:"yak se maate"},
+    {uz:"Yaxshiman, rahmat",cz:"Mám se dobře, děkuji",p:"maam se dobrje, dyekuyi"},
+    {uz:"Siz qayerdansiz?",cz:"Odkud jste?",p:"odqud yste"},
+    {uz:"Men O'zbekistondan",cz:"Jsem z Uzbekistánu",p:"ysem z uzbekistanu"},
+    {uz:"Bir xil",cz:"Stejně",p:"steynye"},
+    {uz:"Bo'ladi",cz:"Dobře / OK",p:"dobrje / ok"},
+    {uz:"Xursandman",cz:"Jsem rád/a",p:"ysem raad/a"},
+  ]},
+  {title:"Raqamlar",cls:"b-blue",words:[
+    {uz:"0 – Nol",cz:"Nula",p:"nula"},
+    {uz:"1 – Bir",cz:"Jedna / Jeden",p:"yedna / yeden"},
+    {uz:"2 – Ikki",cz:"Dva",p:"dva"},
+    {uz:"3 – Uch",cz:"Tři",p:"trji"},
+    {uz:"4 – To'rt",cz:"Čtyři",p:"chtiri"},
+    {uz:"5 – Besh",cz:"Pět",p:"pyet"},
+    {uz:"6 – Olti",cz:"Šest",p:"shest"},
+    {uz:"7 – Yetti",cz:"Sedm",p:"sedm"},
+    {uz:"8 – Sakkiz",cz:"Osm",p:"osm"},
+    {uz:"9 – To'qqiz",cz:"Devět",p:"devyet"},
+    {uz:"10 – O'n",cz:"Deset",p:"deset"},
+    {uz:"11 – O'n bir",cz:"Jedenáct",p:"yedenaaтst"},
+    {uz:"12 – O'n ikki",cz:"Dvanáct",p:"dvanaaтst"},
+    {uz:"13 – O'n uch",cz:"Třináct",p:"trjinaatst"},
+    {uz:"14 – O'n to'rt",cz:"Čtrnáct",p:"chternaatst"},
+    {uz:"15 – O'n besh",cz:"Patnáct",p:"patnaatst"},
+    {uz:"20 – Yigirma",cz:"Dvacet",p:"dvatset"},
+    {uz:"30 – O'ttiz",cz:"Třicet",p:"trjitset"},
+    {uz:"40 – Qirq",cz:"Čtyřicet",p:"chtirijitset"},
+    {uz:"50 – Ellik",cz:"Padesát",p:"padesaat"},
+    {uz:"60 – Oltmish",cz:"Šedesát",p:"shedesaat"},
+    {uz:"70 – Yetmish",cz:"Sedmdesát",p:"sedmdesaat"},
+    {uz:"80 – Sakson",cz:"Osmdesát",p:"osmdesaat"},
+    {uz:"90 – To'qson",cz:"Devadesát",p:"devadesaat"},
+    {uz:"100 – Yuz",cz:"Sto",p:"sto"},
+    {uz:"200 – Ikki yuz",cz:"Dvě stě",p:"dvye stye"},
+    {uz:"500 – Besh yuz",cz:"Pět set",p:"pyet set"},
+    {uz:"1000 – Ming",cz:"Tisíc",p:"tisits"},
+    {uz:"Birinchi",cz:"První",p:"pervni"},
+    {uz:"Ikkinchi",cz:"Druhý",p:"drouxi"},
+    {uz:"Uchinchi",cz:"Třetí",p:"trjetii"},
+    {uz:"To'rtinchi",cz:"Čtvrtý",p:"chtverти"},
+    {uz:"Beshinchi",cz:"Pátý",p:"paati"},
+  ]},
+  {title:"Vaqt va kun",cls:"b-amber",words:[
+    {uz:"Bugun",cz:"Dnes",p:"dnes"},
+    {uz:"Ertaga",cz:"Zítra",p:"zitra"},
+    {uz:"Kecha",cz:"Včera",p:"fchera"},
+    {uz:"Hozir",cz:"Teď / Nyní",p:"tyed / nini"},
+    {uz:"Soat",cz:"Hodina",p:"xodina"},
+    {uz:"Daqiqa",cz:"Minuta",p:"minuta"},
+    {uz:"Soat necha?",cz:"Kolik je hodin?",p:"kolik ye xodin"},
+    {uz:"Ertalab",cz:"Ráno",p:"rano"},
+    {uz:"Tushda",cz:"V poledne",p:"f poledne"},
+    {uz:"Kechqurun",cz:"Večer",p:"vecher"},
+    {uz:"Tunda",cz:"V noci",p:"v notsi"},
+    {uz:"Dushanba",cz:"Pondělí",p:"pondyeli"},
+    {uz:"Seshanba",cz:"Úterý",p:"uteri"},
+    {uz:"Chorshanba",cz:"Středa",p:"strjeda"},
+    {uz:"Payshanba",cz:"Čtvrtek",p:"chtvrtek"},
+    {uz:"Juma",cz:"Pátek",p:"patek"},
+    {uz:"Shanba",cz:"Sobota",p:"sobota"},
+    {uz:"Yakshanba",cz:"Neděle",p:"nedyle"},
+    {uz:"Hafta",cz:"Týden",p:"tieden"},
+    {uz:"Oy (calendar)",cz:"Měsíc",p:"myesits"},
+    {uz:"Yil",cz:"Rok",p:"rok"},
+    {uz:"Yanvar",cz:"Leden",p:"leden"},
+    {uz:"Fevral",cz:"Únor",p:"unor"},
+    {uz:"Mart",cz:"Březen",p:"bjezen"},
+    {uz:"Aprel",cz:"Duben",p:"duben"},
+    {uz:"May",cz:"Květen",p:"kvyeten"},
+    {uz:"Iyun",cz:"Červen",p:"cherven"},
+    {uz:"Iyul",cz:"Červenec",p:"chervenets"},
+    {uz:"Avgust",cz:"Srpen",p:"srpen"},
+    {uz:"Sentabr",cz:"Září",p:"zaarji"},
+    {uz:"Oktabr",cz:"Říjen",p:"riyen"},
+    {uz:"Noyabr",cz:"Listopad",p:"listopad"},
+    {uz:"Dekabr",cz:"Prosinec",p:"prosinets"},
+  ]},
+  {title:"Sayohat",cls:"b-amber",words:[
+    {uz:"Qaerda?",cz:"Kde?",p:"kde"},
+    {uz:"Qanday boraman?",cz:"Jak se dostanu?",p:"yak se dostanu"},
+    {uz:"Chap",cz:"Vlevo",p:"vlevo"},
+    {uz:"O'ng",cz:"Vpravo",p:"vpravo"},
+    {uz:"To'g'ri",cz:"Rovně",p:"rovnye"},
+    {uz:"Metro",cz:"Metro",p:"metro"},
+    {uz:"Avtobus",cz:"Autobus",p:"autobus"},
+    {uz:"Tramvay",cz:"Tramvaj",p:"tramvay"},
+    {uz:"Poyezd",cz:"Vlak",p:"vlak"},
+    {uz:"Samolyot",cz:"Letadlo",p:"letadlo"},
+    {uz:"Aeroport",cz:"Letiště",p:"letishte"},
+    {uz:"Vokzal",cz:"Nádraží",p:"naadrajii"},
+    {uz:"Stansiya",cz:"Stanice",p:"stanitze"},
+    {uz:"Bilet",cz:"Jízdenka / Lístek",p:"yizdenka / listek"},
+    {uz:"Mehmonxona",cz:"Hotel",p:"hotel"},
+    {uz:"Yotoqxona",cz:"Pokoj",p:"pokoy"},
+    {uz:"Band bo'lgan",cz:"Obsazeno",p:"obsazeno"},
+    {uz:"Bo'sh",cz:"Volný",p:"volni"},
+    {uz:"Pasport",cz:"Pas",p:"pas"},
+    {uz:"Chegara",cz:"Hranice",p:"xranitze"},
+    {uz:"Viza",cz:"Vízum",p:"vizum"},
+    {uz:"Men yo'qoldim",cz:"Ztratil jsem se",p:"ztratil ysem se"},
+    {uz:"Yordam bering!",cz:"Pomozte mi!",p:"pomotzte mi"},
+    {uz:"Xarita",cz:"Mapa",p:"mapa"},
+    {uz:"Ko'cha",cz:"Ulice",p:"ulitze"},
+    {uz:"Manzil",cz:"Adresa",p:"adresa"},
+    {uz:"Shahar markazi",cz:"Centrum",p:"tsentrum"},
+    {uz:"Muzey",cz:"Muzeum",p:"muzeum"},
+    {uz:"Cherkov",cz:"Kostel",p:"kostel"},
+    {uz:"Ko'prik",p:"most",cz:"Most"},
+    {uz:"Daryo",cz:"Řeka",p:"rjeka"},
+    {uz:"Bog'",cz:"Park",p:"park"},
+  ]},
+  {title:"Ish va biznes",cls:"b-coral",words:[
+    {uz:"Ish",cz:"Práce",p:"praatze"},
+    {uz:"Ishchi",cz:"Pracovník",p:"pratsovnik"},
+    {uz:"Xodim",cz:"Zaměstnanec",p:"zamyestnane"},
+    {uz:"Xo'jayin",cz:"Šéf",p:"shef"},
+    {uz:"Direktor",cz:"Ředitel",p:"rjeditel"},
+    {uz:"Hamkasb",cz:"Kolega",p:"kolega"},
+    {uz:"Shartnoma",cz:"Smlouva",p:"smlouva"},
+    {uz:"Ish haqi",cz:"Plat / Mzda",p:"plat / mzda"},
+    {uz:"Ish joyi",cz:"Pracoviště",p:"pratsovishte"},
+    {uz:"Ofis",cz:"Kancelář",p:"kantselaarzh"},
+    {uz:"Zavod",cz:"Továrna",p:"tovaarna"},
+    {uz:"Qurilish",cz:"Stavba",p:"stavba"},
+    {uz:"Yig'ilish",cz:"Schůzka",p:"sxuzka"},
+    {uz:"Loyiha",cz:"Projekt",p:"proekt"},
+    {uz:"Topshiriq",cz:"Úkol",p:"ukol"},
+    {uz:"Hisobot",cz:"Zpráva",p:"zpraava"},
+    {uz:"Soliq",cz:"Daň",p:"dan"},
+    {uz:"Kompaniya",cz:"Firma",p:"firma"},
+    {uz:"Qoidalar",cz:"Pravidla",p:"pravidla"},
+    {uz:"Ruxsat",cz:"Povolení",p:"povoleni"},
+    {uz:"Sug'urta",cz:"Pojištění",p:"poyishtyeni"},
+    {uz:"Bank",cz:"Banka",p:"banka"},
+    {uz:"Pul",cz:"Peníze",p:"penize"},
+    {uz:"To'lov",cz:"Platba",p:"platba"},
+    {uz:"Hisob",cz:"Účet",p:"uchet"},
+    {uz:"Bonus",cz:"Prémie",p:"premiye"},
+    {uz:"Ta'til",cz:"Dovolená",p:"dovolena"},
+    {uz:"Betob varaqasi",cz:"Nemocenská",p:"nemotznska"},
+    {uz:"Ish qidiraman",cz:"Hledám práci",p:"xledaam praatzi"},
+    {uz:"Rezyume",cz:"Životopis",p:"jiivotopis"},
+  ]},
+  {title:"Til va muloqot",cls:"b-purple",words:[
+    {uz:"Men tushunmayapman",cz:"Nerozumím",p:"nerozumim"},
+    {uz:"Sekinroq gapiring",cz:"Mluvte pomaleji",p:"mloovte pomaleyi"},
+    {uz:"Yana bir marta",cz:"Ještě jednou",p:"yeshte yednou"},
+    {uz:"Chexcha bilmayman",cz:"Neumím česky",p:"neumim cheski"},
+    {uz:"Inglizcha bilasizmi?",cz:"Mluvíte anglicky?",p:"mluvite anglitski"},
+    {uz:"Ozroq chexcha bilaman",cz:"Trochu česky umím",p:"troxu cheski umim"},
+    {uz:"Bu nima degan?",cz:"Co to znamená?",p:"tso to znameeнa"},
+    {uz:"Qanday aytiladi?",cz:"Jak se to vyslovuje?",p:"yak se to vislovuye"},
+    {uz:"Yozib bering",cz:"Napište to prosím",p:"napishte to prosim"},
+    {uz:"Tarjimon kerak",cz:"Potřebuji tlumočníka",p:"potrjebuyi tlumochnika"},
+    {uz:"Gaplashish",cz:"Mluvit",p:"mluvit"},
+    {uz:"Tushunmoq",cz:"Rozumět",p:"rozumyet"},
+    {uz:"O'rganmoq",cz:"Učit se",p:"uchit se"},
+    {uz:"Takrorlash",cz:"Opakovat",p:"opakovat"},
+    {uz:"Savol",cz:"Otázka",p:"otaazka"},
+    {uz:"Javob",cz:"Odpověď",p:"odpovyed"},
+    {uz:"So'z",cz:"Slovo",p:"slovo"},
+    {uz:"Gap",cz:"Věta",p:"vyeta"},
+    {uz:"Ma'no",cz:"Význam",p:"viizam"},
+    {uz:"Til",cz:"Jazyk",p:"yazyk"},
+  ]},
+  {title:"Oziq-ovqat",cls:"b-green",words:[
+    {uz:"Suv",cz:"Voda",p:"voda"},
+    {uz:"Non",cz:"Chleba",p:"xleba"},
+    {uz:"Go'sht",cz:"Maso",p:"maso"},
+    {uz:"Tovuq",cz:"Kuře",p:"kurje"},
+    {uz:"Baliq",cz:"Ryba",p:"riba"},
+    {uz:"Tuxum",cz:"Vajíčko",p:"vayichko"},
+    {uz:"Pishloq",cz:"Sýr",p:"sir"},
+    {uz:"Sariyog'",cz:"Máslo",p:"maaslo"},
+    {uz:"Sut",cz:"Mléko",p:"mlyeko"},
+    {uz:"Qaymoq",cz:"Smetana",p:"smetana"},
+    {uz:"Guruch",cz:"Rýže",p:"riizhe"},
+    {uz:"Makaron",cz:"Těstoviny",p:"tyestovini"},
+    {uz:"Sabzi",cz:"Mrkev",p:"mrkev"},
+    {uz:"Pomidor",cz:"Rajče",p:"raytche"},
+    {uz:"Piyoz",cz:"Cibule",p:"tsibule"},
+    {uz:"Sarimsoq",cz:"Česnek",p:"chesnek"},
+    {uz:"Kartoshka",cz:"Brambory",p:"brambori"},
+    {uz:"Olma",cz:"Jablko",p:"yablko"},
+    {uz:"Banan",cz:"Banán",p:"banaan"},
+    {uz:"Apelsin",cz:"Pomeranč",p:"pomeranche"},
+    {uz:"Uzum",cz:"Hrozny",p:"xrozni"},
+    {uz:"Qovun",cz:"Meloun",p:"meloun"},
+    {uz:"Non mahsulotlari",cz:"Pečivo",p:"pechivo"},
+    {uz:"Shakar",cz:"Cukr",p:"tsukr"},
+    {uz:"Tuz",cz:"Sůl",p:"sul"},
+    {uz:"Moy",cz:"Olej",p:"oley"},
+    {uz:"Choy",cz:"Čaj",p:"chay"},
+    {uz:"Qahva",cz:"Káva",p:"kaava"},
+    {uz:"Limonad",cz:"Limonáda",p:"limonada"},
+    {uz:"Pivo",cz:"Pivo",p:"pivo"},
+    {uz:"Vino",cz:"Víno",p:"viino"},
+    {uz:"Sharbat",cz:"Džus",p:"djus"},
+    {uz:"Muzqaymoq",cz:"Zmrzlina",p:"zmrzlina"},
+    {uz:"Tort",cz:"Dort",p:"dort"},
+  ]},
+  {title:"Restoran va do'kon",cls:"b-green",words:[
+    {uz:"Restoran",cz:"Restaurace",p:"restauratse"},
+    {uz:"Kafe",cz:"Kavárna",p:"kaavarna"},
+    {uz:"Menyu",cz:"Jídelní lístek",p:"yidelni listek"},
+    {uz:"Buyurtma",cz:"Objednávka",p:"objednaavka"},
+    {uz:"Ofitsiant",cz:"Číšník / Servírka",p:"chiishnik / servirka"},
+    {uz:"Stol band qilish",cz:"Rezervace",p:"rezervatse"},
+    {uz:"Nonushta",cz:"Snídaně",p:"sniidanye"},
+    {uz:"Tushlik",cz:"Oběd",p:"obyed"},
+    {uz:"Kechki ovqat",cz:"Večeře",p:"vecherje"},
+    {uz:"Hisob",cz:"Účet",p:"uchet"},
+    {uz:"Qancha?",cz:"Kolik?",p:"kolik"},
+    {uz:"To'layman",cz:"Zaplatím",p:"zaplatim"},
+    {uz:"Karta bilan",cz:"Kartou",p:"kartou"},
+    {uz:"Naqd pul",cz:"Hotově",p:"xotovye"},
+    {uz:"Do'kon",cz:"Obchod",p:"obxod"},
+    {uz:"Supermarket",cz:"Supermarket",p:"supermarket"},
+    {uz:"Bozor",cz:"Tržiště",p:"trjishte"},
+    {uz:"Narx",cz:"Cena",p:"tsena"},
+    {uz:"Arzon",cz:"Levný",p:"levni"},
+    {uz:"Qimmat",cz:"Drahý",p:"draxii"},
+    {uz:"Chegirma",cz:"Sleva",p:"sleva"},
+    {uz:"Kassa",cz:"Pokladna",p:"pokladna"},
+    {uz:"Kvitansiya",cz:"Účtenka",p:"uchtenka"},
+    {uz:"Qaytim",cz:"Vrácení",p:"vraatseni"},
+    {uz:"Ochiq",cz:"Otevřeno",p:"otevjeno"},
+    {uz:"Yopiq",cz:"Zavřeno",p:"zavjeno"},
+    {uz:"Ish vaqti",cz:"Otevírací doba",p:"oteviraatsi doba"},
+    {uz:"Kiyim",cz:"Oblečení",p:"oblechneni"},
+    {uz:"O'lcham",cz:"Velikost",p:"velikost"},
+    {uz:"Rangi",cz:"Barva",p:"barva"},
+  ]},
+  {title:"Sog'liq va kasalxona",cls:"b-coral",words:[
+    {uz:"Kasalxona",cz:"Nemocnice",p:"nemotznitse"},
+    {uz:"Shifokor",cz:"Lékař / Doktor",p:"lyekarj / doktor"},
+    {uz:"Hamshira",cz:"Zdravotní sestra",p:"zdravotni sestra"},
+    {uz:"Tez yordam",cz:"Záchranná služba",p:"zaaxranna slujba"},
+    {uz:"Dori doʻkoni",cz:"Lékárna",p:"lyekarna"},
+    {uz:"Dori",cz:"Lék / Léky",p:"lyek / lyeki"},
+    {uz:"Kasalman",cz:"Jsem nemocný/á",p:"ysem nemotni/a"},
+    {uz:"Og'riq",cz:"Bolest",p:"bolest"},
+    {uz:"Boshim og'riyapti",cz:"Bolí mě hlava",p:"boli mnye xlava"},
+    {uz:"Qornim og'riyapti",cz:"Bolí mě břicho",p:"boli mnye bjixo"},
+    {uz:"Issig'im bor",cz:"Mám horečku",p:"maam xorechku"},
+    {uz:"Yo'tal",cz:"Kašel",p:"kashel"},
+    {uz:"Shamollash",cz:"Nachlazení",p:"naxlazeni"},
+    {uz:"Gripp",cz:"Chřipka",p:"xrjipka"},
+    {uz:"Allergiya",cz:"Alergie",p:"alergie"},
+    {uz:"Jarohat",cz:"Zranění",p:"zraaneni"},
+    {uz:"Qon ketmoqda",cz:"Krvácím",p:"krvaatsim"},
+    {uz:"Nafas ololmayapman",cz:"Nemůžu dýchat",p:"nemuuju dixat"},
+    {uz:"Sug'urta polisi",cz:"Pojistka",p:"poyistka"},
+    {uz:"Retsept",cz:"Recept",p:"retsept"},
+    {uz:"Ambulatoriya",cz:"Poliklinika",p:"poliklinika"},
+    {uz:"Stomatolog",cz:"Zubař",p:"zubarj"},
+    {uz:"Ko'z shifokori",cz:"Oční lékař",p:"ochni lyekarj"},
+    {uz:"Tezkor yordam",cz:"Rychlá pomoc",p:"rixlaa pomots"},
+    {uz:"Telefon – Tez yordam",cz:"Záchranná: 155",p:"155"},
+    {uz:"Politsiya",cz:"Policie – 158",p:"politsiye 158"},
+  ]},
+  {title:"Uy va turar joy",cls:"b-teal",words:[
+    {uz:"Uy",cz:"Dům",p:"dum"},
+    {uz:"Kvartira",cz:"Byt",p:"bit"},
+    {uz:"Xona",cz:"Pokoj",p:"pokoy"},
+    {uz:"Oshxona",cz:"Kuchyně",p:"kuxinye"},
+    {uz:"Hammom",cz:"Koupelna",p:"koupelna"},
+    {uz:"Hojatxona",cz:"Záchod / Toaleta",p:"zaaxod / tualeta"},
+    {uz:"Yotoq xonasi",cz:"Ložnice",p:"lojnitse"},
+    {uz:"Mehmonxona (xona)",cz:"Obývací pokoj",p:"obiivaatsi pokoy"},
+    {uz:"Balkon",cz:"Balkon",p:"balkon"},
+    {uz:"Qoʻshni",cz:"Soused",p:"souzed"},
+    {uz:"Liftchi",cz:"Výtah",p:"vitax"},
+    {uz:"Zinapoya",cz:"Schody",p:"sxodi"},
+    {uz:"Eshik",cz:"Dveře",p:"dverje"},
+    {uz:"Deraza",cz:"Okno",p:"okno"},
+    {uz:"Kalit",cz:"Klíč",p:"klich"},
+    {uz:"Ijara",cz:"Nájem / Nájemné",p:"nayem / nayemne"},
+    {uz:"Ijara haqqi",cz:"Nájemné",p:"nayemne"},
+    {uz:"Kommunal xizmatlar",cz:"Energie",p:"energie"},
+    {uz:"Suv",cz:"Voda",p:"voda"},
+    {uz:"Elektr",cz:"Elektřina",p:"elektrjina"},
+    {uz:"Isitish",cz:"Topení",p:"topeni"},
+    {uz:"Uy egasi",cz:"Pronajímatel",p:"pronayimatel"},
+    {uz:"Shartnoma (ijara)",cz:"Nájemní smlouva",p:"nayemni smlouva"},
+    {uz:"Registratsiya",cz:"Registrace",p:"registratze"},
+    {uz:"Mebel",cz:"Nábytek",p:"nabitek"},
+    {uz:"Kir yuvish",cz:"Praní prádla",p:"praani praadla"},
+    {uz:"Tozalash",cz:"Úklid",p:"uklid"},
+    {uz:"Ta'mirlash",cz:"Oprava",p:"oprava"},
+  ]},
+  {title:"Transport",cls:"b-blue",words:[
+    {uz:"Mashina",cz:"Auto",p:"auto"},
+    {uz:"Avtobus",cz:"Autobus",p:"autobus"},
+    {uz:"Tramvay",cz:"Tramvaj",p:"tramvay"},
+    {uz:"Metro (poyezd)",cz:"Metro",p:"metro"},
+    {uz:"Velosiped",cz:"Kolo",p:"kolo"},
+    {uz:"Taksi",cz:"Taxi",p:"taksi"},
+    {uz:"Piyoda",cz:"Pěšky",p:"pyeshki"},
+    {uz:"Benzin stantsiya",cz:"Čerpací stanice",p:"cherpаatsi stanitze"},
+    {uz:"Parking",cz:"Parkoviště",p:"parkovishte"},
+    {uz:"Yo'l",cz:"Cesta",p:"tsesta"},
+    {uz:"Ko'prik",cz:"Most",p:"most"},
+    {uz:"Tunelь",cz:"Tunel",p:"tunel"},
+    {uz:"Chorraha",cz:"Křižovatka",p:"krjijovаtka"},
+    {uz:"Svetofor",cz:"Semafor",p:"semafor"},
+    {uz:"To'xtash joyi",cz:"Zastávka",p:"zastaavka"},
+    {uz:"Terminal",cz:"Terminál",p:"terminal"},
+    {uz:"Chipta",cz:"Jízdenka",p:"yizdenka"},
+    {uz:"Oylik chipta",cz:"Měsíční lístek",p:"myesichni listek"},
+    {uz:"Kechikdim",cz:"Přijel jsem pozdě",p:"prjiyel ysem pozde"},
+    {uz:"Qaysi marshrut?",cz:"Která linka?",p:"ktreaa linka"},
+    {uz:"Keyingi poyezd",cz:"Příští vlak",p:"priishti vlak"},
+    {uz:"Oxirgi poyezd",cz:"Poslední vlak",p:"posledni vlak"},
+    {uz:"Bronyirovka",cz:"Rezervace",p:"rezervatze"},
+    {uz:"Yo'l haqqi",cz:"Jízdné",p:"yizdne"},
+    {uz:"Haydovchi",cz:"Řidič",p:"rjidich"},
+    {uz:"Haydovchilik guvohnomasi",cz:"Řidičský průkaz",p:"rjidichski pruukaz"},
+  ]},
+  {title:"Kundalik hayot",cls:"b-teal",words:[
+    {uz:"Telefon",cz:"Telefon",p:"telefon"},
+    {uz:"Mobil telefon",cz:"Mobilní telefon",p:"mobilni telefon"},
+    {uz:"Internet",cz:"Internet",p:"internet"},
+    {uz:"Wi-Fi",cz:"Wi-Fi",p:"vi-fi"},
+    {uz:"SIM karta",cz:"SIM karta",p:"sim karta"},
+    {uz:"Zaryadlovchi",cz:"Nabíječka",p:"nabiyechka"},
+    {uz:"Kompyuter",cz:"Počítač",p:"pochitach"},
+    {uz:"Printer",cz:"Tiskárna",p:"tiskarna"},
+    {uz:"Post (pochta)",cz:"Pošta",p:"poshta"},
+    {uz:"Bank",cz:"Banka",p:"banka"},
+    {uz:"Bankomatda pul olish",cz:"Výběr z bankomatu",p:"vibyer z bankomatu"},
+    {uz:"Kurs (valyuta)",cz:"Kurz",p:"kurz"},
+    {uz:"Politsiya stantsiyasi",cz:"Policie",p:"politsiye"},
+    {uz:"Mehmonxona (hotel)",cz:"Hotel",p:"hotel"},
+    {uz:"Hammom (jamoat)",cz:"Koupaliště",p:"koupalishte"},
+    {uz:"Kir yuvish (laundry)",cz:"Prádelna",p:"pradelna"},
+    {uz:"Sartaroshxona",cz:"Holič",p:"xolich"},
+    {uz:"Go'zallik saloni",cz:"Kadeřnictví",p:"kaderjnitztvi"},
+    {uz:"Maktab",cz:"Škola",p:"shkola"},
+    {uz:"Universitet",cz:"Univerzita",p:"univertzita"},
+    {uz:"Kutubxona",cz:"Knihovna",p:"kniixovna"},
+    {uz:"Teatr",cz:"Divadlo",p:"divadlo"},
+    {uz:"Kino",cz:"Kino",p:"kino"},
+    {uz:"Sport zali",cz:"Posilovna",p:"posilovna"},
+    {uz:"Hammom / Sauna",cz:"Sauna",p:"sauna"},
+    {uz:"Barber",cz:"Barber",p:"barber"},
+    {uz:"Oziq-ovqat bozori",cz:"Tržnice",p:"trjnitze"},
+    {uz:"Uy anjomlari do'koni",cz:"Prodejna nábytku",p:"prodeynya nabiitku"},
+  ]},
+  {title:"Ijtimoiy hayot",cls:"b-purple",words:[
+    {uz:"Oila",cz:"Rodina",p:"rodina"},
+    {uz:"Ota",cz:"Otec / Táta",p:"otets / taata"},
+    {uz:"Ona",cz:"Matka / Máma",p:"matka / maama"},
+    {uz:"Aka / uka",cz:"Bratr",p:"bratr"},
+    {uz:"Opa / singil",cz:"Sestra",p:"sestra"},
+    {uz:"Bola",cz:"Dítě",p:"diitye"},
+    {uz:"O'g'il",cz:"Syn",p:"sin"},
+    {uz:"Qiz",cz:"Dcera",p:"dtzeera"},
+    {uz:"Buvi",cz:"Babička",p:"babichka"},
+    {uz:"Bobo",cz:"Dědeček",p:"dyedechek"},
+    {uz:"Do'st",cz:"Přítel / Kamarád",p:"priitel / kamaraad"},
+    {uz:"Hamkasb",cz:"Kolega",p:"kolega"},
+    {uz:"Qo'shni",cz:"Soused",p:"souzed"},
+    {uz:"Sevgilim",cz:"Přítelkyně / Přítel",p:"priitelkinye"},
+    {uz:"Turmush o'rtoq",cz:"Manžel / Manželka",p:"manjel / manjelka"},
+    {uz:"Bayram",cz:"Svátek",p:"svaatek"},
+    {uz:"Tug'ilgan kun",cz:"Narozeniny",p:"narozenini"},
+    {uz:"To'y",cz:"Svatba",p:"svatba"},
+    {uz:"Tabrik",cz:"Gratulace",p:"gratulаtze"},
+    {uz:"Sovg'a",cz:"Dárek",p:"daarek"},
+    {uz:"Bayram",cz:"Oslava",p:"oslava"},
+    {uz:"Mehmonlar",cz:"Hosté",p:"xoste"},
+    {uz:"Davat",cz:"Pozvání",p:"pozvani"},
+  ]},
+  {title:"Favqulodda holat",cls:"b-coral",words:[
+    {uz:"Yordam!",cz:"Pomoc!",p:"pomots!"},
+    {uz:"Tez yordam chaqiring!",cz:"Zavolejte záchranku!",p:"zavooleyte zaaxranku"},
+    {uz:"Politsiya!",cz:"Policie!",p:"politsiye"},
+    {uz:"O't yondi!",cz:"Hoří!",p:"xorji!"},
+    {uz:"O'g'ri!",cz:"Zloděj!",p:"zlodey!"},
+    {uz:"Men tashlab ketildim",cz:"Byl/a jsem okraden/a",p:"bil/a ysem okraden/a"},
+    {uz:"Hujjatlarim yo'qoldi",cz:"Ztratil jsem doklady",p:"ztratil ysem dokladi"},
+    {uz:"Avaria",cz:"Nehoda",p:"nexoda"},
+    {uz:"Ambulans – 155",cz:"Záchranná: 155",p:"155"},
+    {uz:"Politsiya – 158",cz:"Policie: 158",p:"158"},
+    {uz:"O't o'chiruvchi – 150",cz:"Hasiči: 150",p:"150"},
+    {uz:"Umumiy favqulodda – 112",cz:"Tísňová linka: 112",p:"112"},
+    {uz:"Shifoxona qayerda?",cz:"Kde je nemocnice?",p:"kde ye nemotznitse"},
+    {uz:"Men og'riq sezmoqdaman",cz:"Mám bolest",p:"maam bolest"},
+    {uz:"Allergiyam bor",cz:"Mám alergii",p:"maam alergiyi"},
+    {uz:"Qon guruhi",cz:"Krevní skupina",p:"krevni skupiina"},
+  ]},
+  {title:"Tabiat va ob-havo",cls:"b-blue",words:[
+    {uz:"Ob-havo",cz:"Počasí",p:"pochazi"},
+    {uz:"Quyoshli",cz:"Slunečno",p:"slunechno"},
+    {uz:"Bulutli",cz:"Oblačno",p:"oblachno"},
+    {uz:"Yomg'irli",cz:"Deštivo",p:"deshtivo"},
+    {uz:"Qorli",cz:"Sněživo",p:"snezivo"},
+    {uz:"Shamollik",cz:"Větrno",p:"vyetrno"},
+    {uz:"Issiq",cz:"Horko",p:"xorko"},
+    {uz:"Sovuq",cz:"Zima",p:"zima"},
+    {uz:"Iliq",cz:"Teplo",p:"teplo"},
+    {uz:"Harorat",cz:"Teplota",p:"teplota"},
+    {uz:"Yomg'ir",cz:"Déšť",p:"dyeshty"},
+    {uz:"Qor",cz:"Sníh",p:"snix"},
+    {uz:"Shamol",cz:"Vítr",p:"vitr"},
+    {uz:"Quyosh",cz:"Slunce",p:"sluntze"},
+    {uz:"Oy (osmon)",cz:"Měsíc",p:"myesits"},
+    {uz:"Yulduz",cz:"Hvězda",p:"xvyezda"},
+    {uz:"Osmon",cz:"Obloha / Nebe",p:"oblоxa / nebe"},
+    {uz:"Dengiz",cz:"Moře",p:"morje"},
+    {uz:"Tog'",cz:"Hora",p:"xora"},
+    {uz:"O'rmon",cz:"Les",p:"les"},
+    {uz:"Daryo",cz:"Řeka",p:"rjeka"},
+    {uz:"Ko'l",cz:"Jezero",p:"yezero"},
+  ]},
+
+  {title:"Maktab va o'qish",cls:"b-purple",words:[
+    {uz:"Maktab",cz:"Škola",p:"shkola"},
+    {uz:"Sinf",cz:"Třída",p:"trjiida"},
+    {uz:"O'qituvchi",cz:"Učitel/ka",p:"uchitel/ka"},
+    {uz:"O'quvchi",cz:"Žák / Student",p:"jaak / student"},
+    {uz:"Dars",cz:"Hodina / Lekce",p:"xodina / lektze"},
+    {uz:"Imtihon",cz:"Zkouška",p:"zkouushka"},
+    {uz:"Darslik",cz:"Učebnice",p:"uchebnitze"},
+    {uz:"Daftar",cz:"Sešit",p:"seshit"},
+    {uz:"Qalam",cz:"Tužka",p:"tuujka"},
+    {uz:"Ruchka",cz:"Pero",p:"pero"},
+    {uz:"Taxtacha",cz:"Tabule",p:"tabule"},
+    {uz:"Kutubxona",cz:"Knihovna",p:"kniixovna"},
+    {uz:"Topshiriq (uy vazifasi)",cz:"Domácí úkol",p:"domaatsi ukol"},
+    {uz:"Baho",cz:"Známka",p:"znaamka"},
+    {uz:"Sertifikat",cz:"Certifikát",p:"tzertifikaat"},
+    {uz:"Diplom",cz:"Diplom",p:"diplom"},
+    {uz:"Universitet",cz:"Univerzita",p:"univertzita"},
+    {uz:"Kafedra",cz:"Katedra",p:"katedra"},
+    {uz:"Stipendiya",cz:"Stipendium",p:"stipendium"},
+    {uz:"Kurs (o'quv)",cz:"Kurz",p:"kurz"},
+    {uz:"Qabulxona",cz:"Přijímačky",p:"prjiyimaachki"},
+    {uz:"Fani",cz:"Předmět",p:"prjedmyet"},
+    {uz:"Matematika",cz:"Matematika",p:"matematika"},
+    {uz:"Tarix",cz:"Dějepis",p:"dyeyepis"},
+    {uz:"Geografiya",cz:"Zeměpis",p:"zemyepis"},
+    {uz:"Biologiya",cz:"Biologie",p:"biologie"},
+    {uz:"Kimyo",cz:"Chemie",p:"xemie"},
+    {uz:"Fizika",cz:"Fyzika",p:"fizika"},
+    {uz:"Adabiyot",cz:"Literatura",p:"literatura"},
+    {uz:"San'at",cz:"Výtvarná výchova",p:"vitvarna viixova"},
+  ]},
+  {title:"Kasblar",cls:"b-amber",words:[
+    {uz:"Shifokor",cz:"Lékař",p:"lyekarj"},
+    {uz:"Hamshira",cz:"Zdravotní sestra",p:"zdravotni sestra"},
+    {uz:"O'qituvchi",cz:"Učitel",p:"uchitel"},
+    {uz:"Muhandis",cz:"Inženýr",p:"injenyr"},
+    {uz:"Dasturchi",cz:"Programátor",p:"programaator"},
+    {uz:"Hisobchi",cz:"Účetní",p:"uchetnii"},
+    {uz:"Advokat",cz:"Advokát",p:"advokaat"},
+    {uz:"Arxitektor",cz:"Architekt",p:"arxitekt"},
+    {uz:"Oshpaz",cz:"Kuchař",p:"kucharj"},
+    {uz:"Haydovchi",cz:"Řidič",p:"rjidich"},
+    {uz:"Quruvchi",cz:"Stavař",p:"stavar"},
+    {uz:"Elektrik",cz:"Elektrikář",p:"elektrikarj"},
+    {uz:"Santexnik",cz:"Instalatér",p:"instalater"},
+    {uz:"Sotuvchi",cz:"Prodavač",p:"prodavach"},
+    {uz:"Kassir",cz:"Pokladní",p:"pokladnii"},
+    {uz:"Xavfsizlik xodimi",cz:"Bezpečnostní pracovník",p:"bezpechnostni pratsovnik"},
+    {uz:"Tarjimon",cz:"Tlumočník",p:"tluumochnik"},
+    {uz:"Jurnalist",cz:"Novinář",p:"novinarj"},
+    {uz:"Rassom",cz:"Malíř / Umělec",p:"maliirj / uumyelets"},
+    {uz:"Musiqachi",cz:"Hudebník",p:"xudebnik"},
+    {uz:"Futbolchi",cz:"Fotbalista",p:"fotbalista"},
+    {uz:"Politsiyachi",cz:"Policista",p:"politsista"},
+    {uz:"Harbiy",cz:"Voják",p:"voyaak"},
+    {uz:"Dehqon",cz:"Zemědělec",p:"zemyedyelets"},
+    {uz:"Fermer",cz:"Farmář",p:"farmarj"},
+    {uz:"Tadbirkor",cz:"Podnikatel",p:"podnikatel"},
+    {uz:"Menejer",cz:"Manažer",p:"manаjer"},
+    {uz:"Direktor",cz:"Ředitel",p:"rjeditel"},
+    {uz:"Sekretar",cz:"Tajemník",p:"tayemnik"},
+    {uz:"Pensioner",cz:"Důchodce",p:"duuxodtze"},
+  ]},
+
+  {title:"Sport va dam olish",cls:"b-green",words:[
+    {uz:"Sport",cz:"Sport",p:"sport"},
+    {uz:"Futbol",cz:"Fotbal",p:"fotbal"},
+    {uz:"Basketbol",cz:"Basketball",p:"basket-bol"},
+    {uz:"Suzish",cz:"Plavání",p:"plavaani"},
+    {uz:"Yugurish",cz:"Běhání",p:"byexaani"},
+    {uz:"Velosiped sport",cz:"Cyklistika",p:"tsiklistika"},
+    {uz:"Tennis",cz:"Tenis",p:"tenis"},
+    {uz:"Boks",cz:"Box",p:"box"},
+    {uz:"Karate",cz:"Karate",p:"karate"},
+    {uz:"Yoga",cz:"Jóga",p:"yoga"},
+    {uz:"Fitnes",cz:"Fitness",p:"fitness"},
+    {uz:"Xokkey",cz:"Hokej",p:"xokei"},
+    {uz:"Dam olish",cz:"Odpočinek",p:"odpochiinek"},
+    {uz:"Ta'til (sayohat)",cz:"Dovolená",p:"dovolena"},
+    {uz:"Kino tomosha",cz:"Kino",p:"kino"},
+    {uz:"Teatr",cz:"Divadlo",p:"divadlo"},
+    {uz:"Kitob o'qish",cz:"Čtení knih",p:"chteni knix"},
+    {uz:"Musiqa tinglash",cz:"Poslech hudby",p:"poslekh xudbi"},
+    {uz:"Rasm chizish",cz:"Kreslení",p:"kresleni"},
+    {uz:"Pishirish",cz:"Vaření",p:"varjeni"},
+    {uz:"Sayohat",cz:"Cestování",p:"tzestovani"},
+    {uz:"Tog' piyodaligi",cz:"Turistika",p:"turistika"},
+    {uz:"Baliq ovlash",cz:"Rybaření",p:"ribarjeni"},
+    {uz:"Fotografiya",cz:"Fotografování",p:"fotografovani"},
+    {uz:"O'yinlar",cz:"Hry",p:"xri"},
+    {uz:"Shaxmat",cz:"Šachy",p:"shaxi"},
+    {uz:"Konsert",cz:"Koncert",p:"kontzert"},
+    {uz:"Festival",cz:"Festival",p:"festival"},
+    {uz:"Sayil",cz:"Výlet",p:"vilet"},
+    {uz:"Plaj",cz:"Pláž",p:"plaazh"},
+  ]},
+  {title:"Rang va tashqi ko'rinish",cls:"b-teal",words:[
+    {uz:"Qizil",cz:"Červená",p:"chervenaa"},
+    {uz:"Ko'k",cz:"Modrá",p:"modraa"},
+    {uz:"Yashil",cz:"Zelená",p:"zelenaa"},
+    {uz:"Sariq",cz:"Žlutá",p:"jlutaa"},
+    {uz:"Oq",cz:"Bílá",p:"biilaa"},
+    {uz:"Qora",cz:"Černá",p:"chernaa"},
+    {uz:"Kulrang",cz:"Šedá",p:"shedaa"},
+    {uz:"Jigarrang",cz:"Hnědá",p:"xnyed aa"},
+    {uz:"To'q sariq",cz:"Oranžová",p:"oranjovaa"},
+    {uz:"Binafsha",cz:"Fialová",p:"fyalovaa"},
+    {uz:"Pushti",cz:"Růžová",p:"ruuzhovaa"},
+    {uz:"Katta",cz:"Velký",p:"velki"},
+    {uz:"Kichik",cz:"Malý",p:"mali"},
+    {uz:"Baland",cz:"Vysoký",p:"visoki"},
+    {uz:"Past",cz:"Nízký",p:"niizki"},
+    {uz:"Uzun",cz:"Dlouhý",p:"dlouxi"},
+    {uz:"Qisqa",cz:"Krátký",p:"kraatki"},
+    {uz:"Semiz",cz:"Tlustý",p:"tlusti"},
+    {uz:"Ingichka",cz:"Tenký / Štíhlý",p:"tenki / shtiixli"},
+    {uz:"Chiroyli",cz:"Hezký / Krásný",p:"xeski / kraasni"},
+    {uz:"Yangi",cz:"Nový",p:"novi"},
+    {uz:"Eski",cz:"Starý",p:"staari"},
+    {uz:"Tez",cz:"Rychlý",p:"rixli"},
+    {uz:"Sekin",cz:"Pomalý",p:"pomali"},
+    {uz:"Issiq (ob-havo)",cz:"Teplý",p:"tepli"},
+    {uz:"Sovuq (narsa)",cz:"Studený",p:"studeni"},
+    {uz:"Og'ir",cz:"Těžký",p:"tyeshki"},
+    {uz:"Engil",cz:"Lehký",p:"lexki"},
+    {uz:"Qattiq",cz:"Tvrdý",p:"tvrdi"},
+    {uz:"Yumshoq",cz:"Měkký",p:"myekki"},
+  ]},
+];
+
+// ==================== ALIFBO ====================
+const ag=document.getElementById('alphaGrid');
+alphabet.forEach(a=>{
+  const div=document.createElement('div');
+  div.className='alpha-card'+(a.sp?' special':'');
+  div.innerHTML=`<div class="alpha-letter">${a.l}</div><div><div class="alpha-name">${a.n}</div><div class="alpha-sound">${a.s}</div></div>`;
+  div.onclick=()=>speak(a.l.split(' ')[0],'cs-CZ');
+  ag.appendChild(div);
+});
+
+// ==================== SO'ZLAR ====================
+const wc=document.getElementById('wordsContent');
+const allWords=[];
+const chipData=[{id:'all',label:'Hammasi',cls:''}];
+categories.forEach(c=>chipData.push({id:c.title,label:c.title,cls:c.cls}));
+
+const chipsWrap=document.getElementById('chipsWrap');
+chipData.forEach(ch=>{
+  const b=document.createElement('button');
+  b.className='chip'+(ch.id==='all'?' active':'');
+  b.textContent=ch.label;
+  b.dataset.id=ch.id;
+  b.onclick=()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    filterWords();
+  };
+  chipsWrap.appendChild(b);
+});
+
+categories.forEach(cat=>{
+  const header=document.createElement('div');
+  header.className='cat-label';
+  header.dataset.cat=cat.title;
+  header.innerHTML=`${cat.title}<span class="cat-count">${cat.words.length} so'z</span>`;
+  wc.appendChild(header);
+  cat.words.forEach(w=>{
+    allWords.push({...w,cat:cat.title,cls:cat.cls});
+    const card=document.createElement('div');
+    card.className='word-card';
+    card.dataset.cat=cat.title;
+    card.dataset.uz=w.uz.toLowerCase();
+    card.dataset.cz=w.cz.toLowerCase();
+    card.innerHTML=`<span class="badge ${cat.cls}">${cat.title}</span>
+      <div class="word-info">
+        <div class="word-uz">${w.uz}</div>
+        <div class="word-cz">${w.cz}</div>
+        <div class="word-pron">${w.p}</div>
+      </div>
+      <button class="speak-btn" onclick="speak('${w.cz.replace(/'/g,"\\'")}','cs-CZ')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>`;
+    wc.appendChild(card);
+  });
+});
+
+function filterWords(){
+  const q=document.getElementById('searchBox').value.toLowerCase().trim();
+  const activeChip=document.querySelector('.chip.active')?.dataset.id||'all';
+  let visibleCount=0;
+  const headers=document.querySelectorAll('.cat-label[data-cat]');
+  headers.forEach(h=>{
+    const cat=h.dataset.cat;
+    const catMatch=activeChip==='all'||activeChip===cat;
+    let catVisible=false;
+    const cards=document.querySelectorAll(`.word-card[data-cat="${cat}"]`);
+    cards.forEach(card=>{
+      const match=catMatch&&(q===''||(card.dataset.uz+' '+card.dataset.cz).includes(q));
+      card.classList.toggle('hidden',!match);
+      if(match){catVisible=true;visibleCount++;}
+    });
+    h.style.display=catVisible?'':'none';
+  });
+  document.getElementById('noResults').style.display=visibleCount===0?'block':'none';
+}
+
+// ==================== TEST ====================
+let testList=[],qi=0,score=0,answered=false,testMode='mix';
+
+function speak(text,lang){
+  if(!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang;u.rate=0.82;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function setMode(m,btn){
+  testMode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  startTest();
+}
+
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+
+function startTest(){
+  testList=shuffle(allWords).slice(0,15);
+  qi=0;score=0;answered=false;
+  document.getElementById('resultWrap').style.display='none';
+  document.getElementById('testCard').style.display='block';
+  document.getElementById('scoreDisp').textContent='0 / 0';
+  document.getElementById('prog').style.width='0%';
+  renderQ();
+}
+
+function renderQ(){
+  if(qi>=testList.length){showResult();return;}
+  answered=false;
+  document.getElementById('nextBtn').style.display='none';
+  const w=testList[qi];
+  let type=testMode;
+  if(type==='mix')type=Math.random()>.5?'uz2cz':'cz2uz';
+  let q,correct,pool;
+  if(type==='uz2cz'){
+    q='"'+w.uz+'"\n\nChexchada qanday?';
+    correct=w.cz;
+    pool=allWords.filter(x=>x.cz!==correct).map(x=>x.cz);
+  }else{
+    q='"'+w.cz+'"\n\nO\'zbekchada nima?';
+    correct=w.uz;
+    pool=allWords.filter(x=>x.uz!==correct).map(x=>x.uz);
+  }
+  document.getElementById('testQ').textContent=q;
+  const opts=shuffle([correct,...shuffle(pool).slice(0,3)]);
+  const og=document.getElementById('optsGrid');
+  og.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;
+    b.onclick=()=>check(b,o,correct);
+    og.appendChild(b);
+  });
+  document.getElementById('prog').style.width=(qi/testList.length*100)+'%';
+  document.getElementById('scoreDisp').textContent=score+' / '+qi;
+}
+
+function check(btn,chosen,correct){
+  if(answered)return;
+  answered=true;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(chosen===correct){btn.classList.add('correct');score++;}
+  else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===correct)b.classList.add('correct');});
+  }
+  document.getElementById('scoreDisp').textContent=score+' / '+(qi+1);
+  document.getElementById('nextBtn').style.display='block';
+}
+
+function nextQ(){qi++;renderQ();}
+
+function showResult(){
+  document.getElementById('testCard').style.display='none';
+  document.getElementById('prog').style.width='100%';
+  const pct=Math.round(score/testList.length*100);
+  let title,sub;
+  if(pct>=90){title="Ajoyib! 🎉";sub="Siz juda zo'r, davom eting!";}
+  else if(pct>=70){title="Yaxshi natija!";sub="Ko'proq mashq qiling!";}
+  else if(pct>=50){title="O'rtacha 😊";sub="Qaytadan o'rganing va sinab ko'ring!";}
+  else{title="Ko'proq mashq!";sub="So'zlarni yana bir bor o'rganib chiqing.";}
+  document.getElementById('resultCircle').textContent=score+'/'+testList.length;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultSub').textContent=pct+"% to'g'ri — "+sub;
+  document.getElementById('resultWrap').style.display='block';
+}
+
+function showTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='test'&&testList.length===0)startTest();
+}
+
+startTest();
+</script>
+</body>
+</html>
+<!-- words already added via JS, this is a marker -->
